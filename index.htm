@@ -77,10 +77,10 @@ h2{font-size:clamp(2rem,5.5vw,4.6rem);font-weight:800;letter-spacing:-.05em;line
 .ring{position:absolute;inset:0;transform-style:preserve-3d}
 .wc{position:absolute;left:50%;top:50%;width:clamp(210px,24vw,310px);aspect-ratio:4/5;padding:0;border-radius:18px;overflow:hidden;color:#fff;text-align:left;background:radial-gradient(at 14% 10%,var(--b),transparent 56%),radial-gradient(at 92% 28%,var(--c),transparent 52%),radial-gradient(at 22% 96%,var(--b),transparent 58%),var(--a);box-shadow:0 30px 60px rgb(0 0 0/.55),inset 0 0 0 1px rgb(255 255 255/.12);backface-visibility:hidden;will-change:transform;transition:filter .5s}
 .wc:not(.on){filter:brightness(.55)}
-.wc .t{position:absolute;left:7%;top:6%;font-weight:500;font-size:clamp(.85rem,1.3vw,1.05rem);line-height:1.2}.wc .pill{position:absolute;right:7%;top:6%;padding:3px 9px;border-radius:99px;background:rgb(255 255 255/.16);font-size:.66rem}
+.wc .t{position:absolute;left:7%;top:6%;max-width:64%;font-weight:500;font-size:clamp(.82rem,1.2vw,1rem);line-height:1.2}.wc .pill{position:absolute;right:7%;top:6%;padding:3px 9px;border-radius:99px;background:rgb(255 255 255/.16);font-size:.66rem}
 .wc .f{position:absolute;left:7%;bottom:5.5%;font-size:.76rem;font-weight:300}
 .ph{position:absolute;inset:20% 6% 13%;display:grid;place-items:center}.ph svg{width:46%;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;opacity:.55;animation:fl 3s ease-in-out infinite}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 18px rgb(0 0 0/.45))}.ph.ok svg{display:none}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:10px;filter:drop-shadow(0 18px 18px rgb(0 0 0/.45))}.ph.ok svg{display:none}
 .dimg .ph{position:relative;inset:auto;aspect-ratio:16/9;margin-top:18px;background:radial-gradient(closest-side,rgb(212 168 75/.2),transparent)}.dimg .ph svg{stroke:var(--gold)}
 .ctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:20px;color:var(--mute);font-size:.85rem}
 .ctl button{width:48px;height:48px;border:1px solid var(--line);border-radius:50%;font-size:1.1rem}.ctl button:hover{border-color:var(--gold);color:var(--gold)}.ctl .pp{width:auto;padding:0 18px;border-radius:99px;font-size:.8rem;font-weight:800}
@@ -190,11 +190,26 @@ dialog{color:var(--silver);background:var(--panel);border:1px solid var(--gold);
 <script>
 const wave='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 14a14 14 0 0 1 0 20M23 9a21 21 0 0 1 0 30M30 4a28 28 0 0 1 0 40"/></svg>';
 const P=[
-["Digital NFC and Formal Watch","Wearables","A formal watch with a chip inside. Look sharp and connect in a tap.","Tap the watch face to a phone","Your profile opens","Make an impression at any meeting"],
-["Digital Leather Jacket","Apparel","A leather jacket with an NFC tag sewn in, so your style shares your profile.","Tap the tagged spot","Your page opens","Wear it, then connect"],
-["NFC Pen","Accessories","Sign, write and share your portfolio link from the same pen.","Tap the pen to a phone","Your portfolio opens","Leave more than a signature"],
-["NFC Digital Cover","Accessories","A phone cover that can share your details or open a link on tap.","Tap your cover to another phone","Your profile opens","Share from the phone you already hold"]];
-const F=["Watch","Jacek","Pen","Cover"].map(n=>"asset/"+n+".jpeg");
+["NFC Business Card (Signature)","NFC Card","Share your name, number, portfolio and socials with one tap.","Hold the card near their phone","Your contact page opens","They save you in one touch"],
+["NFC Business Card (Dual QR)","NFC Card","Bilingual card with NFC tap and backup QR codes for any smartphone.","Tap the card or scan the QR","Your digital profile opens","Connect in any language"],
+["NFC Pet Tag Belt","Pet Belt","A pet collar with an NFC paw tag so anyone who finds your pet can reach you.","A finder taps the tag","Your pet's profile opens","They call or message you"],
+["NFC Pet Collar","Pet Belt","A durable woven collar with a stitched NFC leather patch for pet safety.","Tap the NFC Collar patch","Owner contact details open","Bring your pet home safely"],
+["Leather Long Wallet (Brown)","Wallet","Classic monogram leather wallet with a built-in NFC chip for quick sharing or pay links.","Tap the wallet to a phone","Your payment or contact link opens","Paid, or returned, quickly"],
+["Leather Long Wallet (Black)","Wallet","Sleek obsidian leather wallet with embedded NFC for seamless contact and payment links.","Tap the wallet to a phone","Your chosen link opens","Everyday luxury with smart utility"],
+["Tri-Fold Leather Wallet","Wallet","Compact 3-part leather wallet carrying your cards plus hidden NFC sharing.","Hold your wallet near a phone","Your profile or return link opens","Minimalist carry, instant connection"],
+["iPhone NFC Cover","NFC Cover","A protective phone cover with NFC built in to share your details in one tap.","Tap your cover to another phone","Your profile opens","Share from the phone you already hold"],
+["NFC Pen","NFC Product","Sign, write and share your portfolio link from the same sleek pen.","Tap the pen to a phone","Your portfolio opens","Leave more than a signature"],
+["NFC Classic Steel Watch","NFC Watch","A stainless steel formal timepiece with an NFC chip built into the dial.","Tap the watch face to a phone","Your profile opens","Make an impression at any meeting"],
+["NFC Olive Chronograph Watch","NFC Watch","Sport-luxury olive strap watch upgraded with tap-to-share NFC technology.","Hold the watch near a phone","Your link opens instantly","Connect straight from your wrist"],
+["NFC Ladies Rectangular Watch","NFC Watch","Gold-tone rectangular ladies watch combining timeless elegance with NFC sharing.","Tap the watch to a phone","Your digital card opens","Style and connection in one piece"],
+["NFC Ladies Arabic Dial Watch","NFC Watch","Gold-tone ladies watch with classic Arabic numerals and a hidden NFC chip.","Tap the dial near a phone","Your profile opens","Effortless elegance on every tap"],
+["NFC Leather Jacket","NFC Apparel","A black leather jacket with an NFC tag sewn in, so your style shares your profile.","Tap the tagged spot","Your page opens","Wear it, then connect"],
+["NFC Plaid Shacket (Black)","NFC Apparel","Monochrome plaid shirt-jacket with a hidden NFC tag for everyday sharing.","Tap the tagged spot","Your link opens","Share without reaching for a phone"],
+["NFC Plaid Shacket (Blue)","NFC Apparel","Sky-blue and navy check shacket featuring a concealed tap-to-share NFC chip.","Tap the tagged spot","Your profile opens","Casual comfort meets smart tech"],
+["NFC Plaid Shacket (Cream)","NFC Apparel","Warm earth-tone plaid shacket with an integrated NFC tag built into the fabric.","Tap the tagged spot","Your link opens","Connect effortlessly anywhere"],
+["Winter Knit Sweatshirt","Others","Heavyweight cable-knit quarter-zip sweatshirt built for crisp everyday warmth.","Put on breathable cable-knit warmth","Zip up for smart-casual comfort","Built for chilly campus days"],
+["Anti-Dust Nose Cap","Others","Reusable breathable nasal filter cap designed to help block dust and airborne particles.","Place softly inside nostrils","Breathe filtered everyday air","Rinse and reuse on the go"]];
+const F=["NFC Buisnes Card.jpeg","NFC Buisnes Card 2.jpeg","Pet Belt.jpeg","Phone Wooden Cover.webp","Leather Walet.webp","Leather Wallet 2.jpeg","Walet 3 part.jpeg","iphone NFC Cover.webp","NFC Pen.webp","Rolex Watch.webp","Watch Hublot.jpeg","Watch Ladies.jpeg","Watch Ladies 2.jpeg","Leather Jacek.jpeg","Shaket Black.jpeg","Shaket Blue.jpeg","Shaket white.jpeg","Winer Sweetshirt.jpeg","Nose Cap.webp"].map(f=>"asset/"+encodeURI(f));
 const C=[["#7a5a1c","#e0b04f","#2a1d06"],["#0b2a52","#1675fd","#71dcff"],["#4c2d5f","#8358f6","#d48cff"],["#48001c","#ff568c","#ff9fd9"],["#1d4a2c","#7fb04a","#f2d86b"]];
 const $=id=>document.getElementById(id),n=P.length,stage=$('stage'),ring=$('ring'),d=$('dlg'),db=$('dbody');
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
