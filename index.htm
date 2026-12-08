@@ -106,7 +106,7 @@ dialog{color:var(--silver);background:var(--panel);border:1px solid var(--gold);
 <header><div class="wrap">
   <a href="#top" aria-label="MARIX home"><img src="asset/Logo.png" alt="MARIX" width="57" height="38"></a>
   <button class="mt" id="mt" type="button" aria-label="Menu" aria-expanded="false">&#9776;</button>
-  <nav id="nav" aria-label="Main"><a href="#how">How it works</a><a href="#shop">Shop</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="btn solid" href="#order">Order now</a></nav>
+  <nav id="nav" aria-label="Main"><a href="#shop">Shop</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="btn solid" href="#order">Order now</a></nav>
 </div></header>
 
 <main id="top">
@@ -125,6 +125,13 @@ dialog{color:var(--silver);background:var(--panel);border:1px solid var(--gold);
 
 <aside class="stall" id="stall" aria-label="Where to find us"><div class="tk" id="tk"></div></aside>
 
+<section class="blk wrap" id="shop">
+  <h2 class="rv">The collection</h2>
+  <p class="lead rv" style="--n:1">Small batches, made to be used every day. Swipe through the range, then tap the front card to see how it works and to order.</p>
+  <div class="stage" id="stage" aria-roledescription="carousel" aria-label="MARIX products"><div class="ring" id="ring"></div></div>
+  <div class="ctl"><button type="button" id="prev" aria-label="Previous product">&#8592;</button><button type="button" class="pp" id="pp" aria-pressed="false">Pause</button><span>Drag, swipe or use the arrows</span><button type="button" id="next" aria-label="Next product">&#8594;</button></div>
+</section>
+
 <section class="blk wrap" id="how">
   <h2 class="rv">Tap. That's it.</h2>
   <p class="lead rv" style="--n:1">Every MARIX product holds a small NFC chip. Hold it near the back of a modern smartphone and the phone opens a link. No app, no battery, no pairing.</p>
@@ -133,13 +140,6 @@ dialog{color:var(--silver);background:var(--panel);border:1px solid var(--gold);
     <div class="rv" style="--n:2"><em>02</em><h3>Your link opens</h3><p>A profile, contact card, payment link or safety page appears right away.</p></div>
     <div class="rv" style="--n:3"><em>03</em><h3>Share or pay in seconds</h3><p>The other person never has to type a number or scan a code.</p></div>
   </div>
-</section>
-
-<section class="blk wrap" id="shop">
-  <h2 class="rv">The collection</h2>
-  <p class="lead rv" style="--n:1">Small batches, made to be used every day. Swipe through the range, then tap the front card to see how it works and to order.</p>
-  <div class="stage" id="stage" aria-roledescription="carousel" aria-label="MARIX products"><div class="ring" id="ring"></div></div>
-  <div class="ctl"><button type="button" id="prev" aria-label="Previous product">&#8592;</button><button type="button" class="pp" id="pp" aria-pressed="false">Pause</button><span>Drag, swipe or use the arrows</span><button type="button" id="next" aria-label="Next product">&#8594;</button></div>
 </section>
 
 <section class="blk wrap"><div class="why">
@@ -174,8 +174,8 @@ dialog{color:var(--silver);background:var(--panel);border:1px solid var(--gold);
     <div><img src="asset/Logo.png" alt="MARIX"><h3>Ask about any product, or order today.</h3></div>
     <div>
       <a class="l" href="tel:+8801406174584">01406174584</a>
-      <a class="l" href="https://wa.me/8801406174584">WhatsApp us</a>
-      <a class="l" href="mailto:sifatdollarstore@gmail.com">sifatdollarstore@gmail.com</a>
+      <a class="l" href="https://wa.me/8801406174584" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+      <a class="l" href="https://www.facebook.com/profile.php?id=61597153912812" target="_blank" rel="noopener noreferrer">Facebook page</a>
     </div>
   </div>
   <small>&copy; 2026 MARIX. Elevate Your Everyday!</small>
@@ -243,7 +243,7 @@ setInterval(()=>{if(!rm&&!hold&&!over&&!drag&&!d.open&&!document.hidden)go(cur+1
 addEventListener('resize',lay);lay();
 /* dialog */
 function openP(i){const p=P[i],m=encodeURIComponent('Hi MARIX, I would like to order / ask about: '+p[0]+' ('+p[6]+')');
-db.innerHTML='<button class="x" type="button" aria-label="Close" id="cx">&#10005;</button><small>'+p[1]+'</small><div class="dhead"><h3>'+p[0]+'</h3><span class="dprice">'+p[6]+'</span></div><div class="dimg">'+ph(i)+'</div><p>'+p[2]+'</p><ol><li>'+p[3]+'</li><li>'+p[4]+'</li><li>'+p[5]+'</li></ol><div class="acts"><a class="btn solid" href="https://wa.me/8801406174584?text='+m+'">Order now on WhatsApp</a><a class="btn ghost" href="mailto:sifatdollarstore@gmail.com?subject='+encodeURIComponent(p[0]+' inquiry')+'&body='+m+'">Email us</a><a class="btn ghost" href="tel:+8801406174584">Call</a></div><p class="note">Ask us for delivery details when you order.</p>';
+db.innerHTML='<button class="x" type="button" aria-label="Close" id="cx">&#10005;</button><small>'+p[1]+'</small><div class="dhead"><h3>'+p[0]+'</h3><span class="dprice">'+p[6]+'</span></div><div class="dimg">'+ph(i)+'</div><p>'+p[2]+'</p><ol><li>'+p[3]+'</li><li>'+p[4]+'</li><li>'+p[5]+'</li></ol><div class="acts"><a class="btn solid" href="https://wa.me/8801406174584?text='+m+'">Order now on WhatsApp</a><a class="btn ghost" href="https://www.facebook.com/profile.php?id=61597153912812" target="_blank" rel="noopener noreferrer">Facebook</a><a class="btn ghost" href="tel:+8801406174584">Call</a></div><p class="note">Ask us for delivery details when you order.</p>';
 $('cx').onclick=()=>d.close();d.showModal()}
 d.addEventListener('click',e=>{if(e.target===d)d.close()});
 /* order form */
